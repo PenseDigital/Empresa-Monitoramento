@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Proposta de Parceria Estratégica — Multiportal Projetos | Pense</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#0B1426; --navy-2:#0F1C33; --navy-3:#152540;
+    --gold:#C9A84C; --gold-soft:#E0C878;
+    --ink:#1a1a1a; --paper:#F7F4EC;
+    --line:rgba(201,168,76,.22);
+    --muted:#8a93a6; --green:#5FA88B;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{font-family:'Inter',system-ui,sans-serif;background:var(--navy);color:#e9ecf2;line-height:1.6;-webkit-font-smoothing:antialiased}
+  .serif{font-family:'Playfair Display',Georgia,serif}
+  .wrap{max-width:1060px;margin:0 auto;padding:0 28px}
+  .gold{color:var(--gold)}
+
+  /* HERO */
+  .hero{background:radial-gradient(1100px 460px at 78% -10%,rgba(201,168,76,.14),transparent 60%),linear-gradient(180deg,var(--navy),var(--navy-2));border-bottom:1px solid var(--line);padding:74px 0 62px;position:relative;overflow:hidden}
+  .hero::after{content:"";position:absolute;right:-130px;top:-120px;width:420px;height:420px;border:1px solid var(--line);border-radius:50%;opacity:.5}
+  .kicker{display:inline-flex;align-items:center;gap:10px;font-size:12px;letter-spacing:.28em;text-transform:uppercase;color:var(--gold);font-weight:600;margin-bottom:26px}
+  .kicker .dot{width:7px;height:7px;background:var(--gold);border-radius:50%}
+  .hero h1{font-size:clamp(33px,5.2vw,56px);line-height:1.05;font-weight:700;color:#fff;letter-spacing:-.5px;margin-bottom:16px}
+  .hero h1 em{font-style:italic;color:var(--gold-soft)}
+  .hero .sub{font-size:18px;color:#c3cad8;max-width:660px;font-weight:300}
+  .hero-meta{display:flex;flex-wrap:wrap;gap:14px 40px;margin-top:38px;padding-top:30px;border-top:1px solid var(--line)}
+  .hero-meta div{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.12em}
+  .hero-meta strong{display:block;color:#fff;font-size:15px;text-transform:none;letter-spacing:0;margin-top:4px;font-weight:600}
+
+  section{padding:62px 0}
+  .eyebrow{font-size:12px;letter-spacing:.28em;text-transform:uppercase;color:var(--gold);font-weight:600;margin-bottom:14px;display:flex;align-items:center;gap:12px}
+  .eyebrow::before{content:"";width:32px;height:1px;background:var(--gold)}
+  h2.title{font-size:clamp(25px,3.6vw,37px);color:#fff;font-weight:600;letter-spacing:-.3px;margin-bottom:14px;line-height:1.12}
+  .lead{font-size:17px;color:#c3cad8;max-width:780px;font-weight:300}
+
+  .band{background:var(--navy-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .band-paper{background:var(--paper);color:var(--ink)}
+  .band-paper .eyebrow{color:#9a7d28}.band-paper .eyebrow::before{background:#9a7d28}
+  .band-paper h2.title{color:var(--navy)}.band-paper .lead{color:#4a4a4a}
+
+  /* CHALLENGE */
+  .chal{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:34px}
+  .chal .card{background:var(--navy-2);border:1px solid var(--line);border-radius:14px;padding:26px 24px}
+  .chal .card.red{border-left:3px solid #C75B5B}
+  .chal .card.green{border-left:3px solid var(--green)}
+  .chal h4{font-size:13px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;margin-bottom:12px}
+  .chal .red h4{color:#e89a9a}.chal .green h4{color:#86c7ad}
+  .chal p{font-size:14.5px;color:#cdd4e0;font-weight:300}
+  .chal p b{color:#fff;font-weight:600}
+
+  /* THESIS / callout */
+  .thesis{background:linear-gradient(135deg,var(--navy-3),var(--navy-2));border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:14px;padding:34px 36px;margin-top:30px}
+  .thesis .q{font-family:'Playfair Display',serif;font-size:clamp(20px,2.8vw,27px);color:#fff;font-style:italic;line-height:1.4;font-weight:500}
+  .thesis .q b{color:var(--gold-soft);font-style:normal;font-weight:700}
+  .thesis .a{font-size:15px;color:#c3cad8;margin-top:16px;font-weight:300}
+
+  /* SERVICES */
+  .svc{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:34px}
+  .svc .item{background:var(--navy-2);border:1px solid var(--line);border-radius:14px;padding:26px 24px;transition:border-color .2s}
+  .svc .item:hover{border-color:rgba(201,168,76,.5)}
+  .svc .n{font-family:'Playfair Display',serif;font-size:15px;font-weight:800;color:var(--navy);background:var(--gold);width:34px;height:34px;border-radius:9px;display:grid;place-items:center;margin-bottom:16px}
+  .svc h4{font-size:18px;color:#fff;font-weight:600;margin-bottom:8px}
+  .svc p{font-size:14px;color:#c3cad8;font-weight:300}
+  .svc p b{color:var(--gold-soft);font-weight:600}
+
+  /* METHOD steps */
+  .steps{margin-top:34px}
+  .step{display:flex;gap:22px;padding:20px 0;border-bottom:1px solid rgba(0,0,0,.08)}
+  .step:last-child{border-bottom:none}
+  .step .s-n{font-family:'Playfair Display',serif;font-size:30px;font-weight:800;color:#9a7d28;width:52px;flex-shrink:0;line-height:1}
+  .step .s-t b{font-size:16.5px;color:var(--navy);font-weight:700;display:block;margin-bottom:3px}
+  .step .s-t span{font-size:14.5px;color:#555;font-weight:300}
+
+  /* PROOF metrics */
+  .proof{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:30px}
+  .metric{background:linear-gradient(180deg,var(--navy-3),var(--navy-2));border:1px solid var(--line);border-radius:14px;padding:26px 22px;text-align:center}
+  .metric .k{font-family:'Playfair Display',serif;font-size:40px;font-weight:700;color:var(--gold);line-height:1}
+  .metric .l{font-size:13px;color:#cdd4e0;margin-top:10px;font-weight:300}
+  .proof-note{font-size:13px;color:var(--muted);margin-top:18px;font-weight:300;font-style:italic}
+
+  /* DELIVERABLES list */
+  .deliv{margin-top:26px;display:grid;grid-template-columns:1fr 1fr;gap:10px 30px}
+  .deliv div{font-size:14.5px;color:#cdd4e0;padding:8px 0 8px 26px;position:relative;font-weight:300}
+  .deliv div::before{content:"✓";position:absolute;left:0;color:var(--gold);font-weight:700}
+  .deliv div b{color:#fff;font-weight:600}
+
+  /* INVESTMENT */
+  .inv{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:30px}
+  .inv .box{background:var(--navy-2);border:1px solid var(--line);border-radius:14px;padding:28px 26px}
+  .inv .box.hl{border:1px solid rgba(201,168,76,.5);background:linear-gradient(160deg,var(--navy-3),var(--navy-2))}
+  .inv .tag{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);font-weight:700}
+  .inv .val{font-family:'Playfair Display',serif;font-size:34px;color:#fff;font-weight:700;margin:10px 0 6px}
+  .inv .val small{font-size:15px;color:var(--muted);font-weight:400}
+  .inv .desc{font-size:13.5px;color:#c3cad8;font-weight:300}
+  .inv .edit{color:var(--gold-soft);font-style:italic}
+
+  /* NEXT steps timeline */
+  .phase{position:relative;padding:0 0 30px 38px;border-left:2px solid var(--line)}
+  .phase:last-child{border-left-color:transparent;padding-bottom:0}
+  .phase::before{content:"";position:absolute;left:-9px;top:2px;width:16px;height:16px;border-radius:50%;background:var(--navy);border:3px solid var(--gold)}
+  .phase .pw{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);font-weight:700}
+  .phase h4{font-size:18px;color:#fff;font-weight:600;margin:4px 0 8px}
+  .phase p{font-size:14.5px;color:#c3cad8;font-weight:300}
+
+  /* CLOSE */
+  .close{background:linear-gradient(180deg,var(--navy-2),var(--navy));text-align:center;padding:74px 0}
+  .close h2{font-size:clamp(26px,4vw,40px);color:#fff;font-weight:600;margin-bottom:16px}
+  .close p{color:#c3cad8;max-width:600px;margin:0 auto 26px;font-weight:300}
+  .cta{display:inline-block;background:var(--gold);color:var(--navy);font-weight:700;font-size:15px;letter-spacing:.04em;padding:15px 34px;border-radius:40px;text-decoration:none;text-transform:uppercase}
+  .sig{display:inline-flex;flex-direction:column;align-items:center;gap:4px;margin-top:36px}
+  .sig .name{font-family:'Playfair Display',serif;font-size:21px;color:var(--gold);font-weight:700}
+  .sig .role{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+  footer{background:var(--navy);border-top:1px solid var(--line);padding:30px 0;text-align:center}
+  footer .brand{font-family:'Playfair Display',serif;color:#fff;font-size:16px;font-weight:700}
+  footer .brand span{color:var(--gold)}
+  footer .fine{font-size:12px;color:var(--muted);margin-top:8px}
+
+  @media(max-width:760px){.chal,.svc,.proof,.deliv,.inv{grid-template-columns:1fr}.hero{padding:54px 0 44px}section{padding:48px 0}}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="wrap">
+    <div class="kicker"><span class="dot"></span> Pense · Marketing &amp; Performance</div>
+    <h1 class="serif">Proposta de Parceria Estratégica<br><em>Multiportal Projetos</em></h1>
+    <p class="sub">Um plano para reverter a queda de qualidade dos leads em 2026 e transformar tráfego em pipeline qualificado — vendendo cada produto do seu portfólio de rastreamento para o público certo.</p>
+    <div class="hero-meta">
+      <div>Para<strong>Multiportal Projetos</strong></div>
+      <div>A/C<strong>Daniela · Marketing</strong></div>
+      <div>Segmento<strong>Soluções de rastreamento &amp; monitoramento</strong></div>
+      <div>Por<strong>Pense — Grupo Pense Prime</strong></div>
+    </div>
+  </div>
+</header>
+
+<!-- ENTENDIMENTO -->
+<section>
+  <div class="wrap">
+    <div class="eyebrow">O que entendemos</div>
+    <h2 class="title serif">O problema não é volume. É qualidade.</h2>
+    <p class="lead">Até o ano passado, o tráfego da Multiportal trazia retorno consistente. Em 2026, o lead continua chegando — mas <b style="color:#fff;font-weight:600">sem o perfil certo, sem interesse real no produto</b>. Reuniões com a Meta e a contratação de uma especialista não reverteram o cenário. O desafio não é gerar mais contatos: é gerar os contatos que viram negócio.</p>
+
+    <div class="chal">
+      <div class="card red">
+        <h4>● Onde dói hoje</h4>
+        <p>Leads chegam em volume, mas <b>desqualificados</b> — sem fit com a solução. Mudanças de campanha, vídeo e verba foram feitas no escuro, sem reverter o resultado. Ninguém está conectando o que entra no marketing com o que fecha no comercial.</p>
+      </div>
+      <div class="card green">
+        <h4>● O contexto do seu negócio</h4>
+        <p>Produto técnico e <b>B2B</b> (você vende para empresas, que revendem ao cliente final), com teste de 90 dias e ciclo de decisão de 6 a 7 meses. Isso muda tudo: sucesso aqui não se mede por lead barato, e sim por <b>lead qualificado que entra no funil e amadurece</b>.</p>
+      </div>
+    </div>
+
+    <div class="thesis">
+      <p class="q">"O tráfego pago é o distribuidor de panfleto. Se o panfleto está em branco, não importa quantos você entrega. <b>O que vende é a mensagem — não o clique.</b>"</p>
+      <p class="a">Por isso nosso trabalho começa antes do anúncio: na mensagem certa, para o público certo, sobre o produto certo. Foi assim que viramos a chave em outros clientes.</p>
+    </div>
+  </div>
+</section>
+
+<!-- O QUE VAMOS FAZER -->
+<section class="band">
+  <div class="wrap">
+    <div class="eyebrow">A solução Pense</div>
+    <h2 class="title serif">O que vamos fazer pela Multiportal</h2>
+    <p class="lead">Um time que primeiro se torna especialista no seu negócio — depois constrói a máquina de captação em cima dele.</p>
+
+    <div class="svc">
+      <div class="item"><div class="n">1</div><h4>Imersão no seu negócio</h4><p>Antes de anunciar, mapeamos cada produto (rastreio, vídeo-monitoramento, controle de betoneira, freezer, financeiro, acessórios) e os modelos de venda e locação. <b>Viramos especialistas na Multiportal.</b></p></div>
+      <div class="item"><div class="n">2</div><h4>Verba fracionada por produto</h4><p>Em vez de uma campanha única, dividimos a mesma verba em várias frentes por produto e perfil. <b>Não é gastar mais — é gastar com inteligência</b> e ver resultado diário de cada uma.</p></div>
+      <div class="item"><div class="n">3</div><h4>Mensagem e criativo direcionados</h4><p>Como o produto é específico, o criativo precisa ser cirúrgico. Produzimos no mínimo <b>3 artes + 1 vídeo por frente</b> e testamos sem limite — 10, 20, 30 versões até acertar o que converte lead qualificado.</p></div>
+      <div class="item"><div class="n">4</div><h4>Vídeos e avatares de IA</h4><p>Vídeos curtos para redes sociais e institucionais com roteiro e gravação agendada — incluindo <b>vídeos com avatares de IA</b> apresentando produtos, exatamente o formato que vocês querem implantar.</p></div>
+      <div class="item"><div class="n">5</div><h4>Inteligência competitiva</h4><p>Estudamos a concorrência (Ituran, Getrak e demais players) para entender o que entregam, onde anunciam e como se posicionam — e <b>superar pela mensagem e pela oferta.</b></p></div>
+      <div class="item"><div class="n">6</div><h4>Conexão marketing ↔ comercial</h4><p>O lado que faltava. Acompanhamos a conversão na ponta com a equipe comercial para medir <b>qualidade real do lead</b>, não só quantidade — e ajustar a campanha pelo que de fato vira venda.</p></div>
+      <div class="item"><div class="n">7</div><h4>Tráfego Meta + Google</h4><p>Gestão profissional das campanhas a nível Brasil, com segmentação seletiva para um produto de nicho e otimização contínua do custo por lead qualificado.</p></div>
+      <div class="item"><div class="n">8</div><h4>Land page &amp; suporte</h4><p>Otimização da land page de captação (temos programador próprio), além de suporte pontual: reuniões com a Meta, e-mail marketing e ajustes na hospedagem/local web.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- COMO TRABALHAMOS -->
+<section class="band-paper">
+  <div class="wrap">
+    <div class="eyebrow">Como trabalhamos</div>
+    <h2 class="title serif">Velocidade, teste e transparência</h2>
+    <p class="lead">Marketing e comercial andam juntos. Decisão rápida, criativo aprovado em tempo real, e tudo medido.</p>
+    <div class="steps">
+      <div class="step"><div class="s-n">01</div><div class="s-t"><b>Reunião semanal de performance</b><span>Toda semana revisamos volume de leads, custo por lead, qualidade na ponta e o que mudar. Você nunca fica no escuro.</span></div></div>
+      <div class="step"><div class="s-n">02</div><div class="s-t"><b>Criativos aprovados em tempo real</b><span>Apresentamos 2 a 3 opções de cada criativo; vocês escolhem e a campanha sobe na mesma hora. O que cai de performance, trocamos na hora.</span></div></div>
+      <div class="step"><div class="s-n">03</div><div class="s-t"><b>Relatório analítico mensal</b><span>Investimento, conversas iniciadas, conversões, alcance, taxa de conversão, divisão Meta/Google, palavras-chave e destaques do período — tudo detalhado.</span></div></div>
+      <div class="step"><div class="s-n">04</div><div class="s-t"><b>Sem engessar</b><span>Cada empresa é uma empresa. Trabalhamos sob a sua necessidade real, e quando surge uma ideia de vocês, desenvolvemos junto.</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- PROVA -->
+<section>
+  <div class="wrap">
+    <div class="eyebrow">Prova de método</div>
+    <h2 class="title serif">O modelo já está dando resultado</h2>
+    <p class="lead">Exemplo de um cliente atual (escola de gastronomia), onde aplicamos a verba fracionada por produto e o teste intensivo de criativos:</p>
+    <div class="proof">
+      <div class="metric"><div class="k">~500</div><div class="l">leads captados em um período</div></div>
+      <div class="metric"><div class="k">R$ 6 mil</div><div class="l">verba total entre Meta e Google</div></div>
+      <div class="metric"><div class="k">R$ 5–7,5 mil</div><div class="l">ticket médio por matrícula</div></div>
+    </div>
+    <p class="proof-note">Mesma verba dividida em 6 campanhas por curso/segmento, em vez de uma única — gerando entrada de negócio por todos os lados. Atendemos clientes de diversos segmentos (gastronomia, padarias, varejo), cada um com estratégia própria.</p>
+  </div>
+</section>
+
+<!-- ESCOPO RESUMIDO -->
+<section class="band">
+  <div class="wrap">
+    <div class="eyebrow">Resumo do escopo</div>
+    <h2 class="title serif">O que está incluso na parceria</h2>
+    <div class="deliv">
+      <div><b>Gestão de tráfego</b> Meta (Facebook/Instagram) + Google</div>
+      <div><b>Estratégia</b> de verba fracionada por produto</div>
+      <div><b>Criação de criativos</b> — artes estáticas (mín. 3 por frente)</div>
+      <div><b>Produção de vídeos</b> curtos, institucionais e com avatar de IA</div>
+      <div><b>Copy e mensagem</b> direcionada ao público B2B</div>
+      <div><b>Inteligência competitiva</b> e análise de concorrência</div>
+      <div><b>Otimização de land page</b> de captação</div>
+      <div><b>Conexão com o comercial</b> e leitura de qualidade do lead</div>
+      <div><b>Reunião semanal</b> de performance</div>
+      <div><b>Relatório analítico</b> mensal completo</div>
+      <div><b>Suporte</b> em reuniões com a Meta e e-mail marketing</div>
+      <div><b>Apoio técnico</b> em hospedagem / local web</div>
+    </div>
+  </div>
+</section>
+
+<!-- INVESTIMENTO -->
+<section>
+  <div class="wrap">
+    <div class="eyebrow">Investimento</div>
+    <h2 class="title serif">Estrutura do investimento</h2>
+    <p class="lead">Separamos com clareza o que é verba de mídia (paga às plataformas) do honorário de gestão da Pense.</p>
+    <div class="inv">
+      <div class="box">
+        <div class="tag">Verba de mídia · paga ao Meta/Google</div>
+        <div class="val">R$ 2.500<small> /mês (atual)</small></div>
+        <div class="desc">Valor que hoje já é investido nas plataformas. Otimizaremos sua distribuição — o objetivo é reduzir o custo por lead qualificado e ampliar o volume com qualidade, dentro da mesma verba.</div>
+      </div>
+      <div class="box hl">
+        <div class="tag">Honorário de gestão · Pense</div>
+        <div class="val edit">R$ —<small> /mês</small></div>
+        <div class="desc">Gestão completa do escopo acima: estratégia, criação ilimitada de criativos, vídeos, relatórios, reuniões semanais e suporte. Contrato mensal, sem fidelidade — a parceria se sustenta pela entrega de resultado.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRÓXIMOS PASSOS -->
+<section class="band">
+  <div class="wrap">
+    <div class="eyebrow">Próximos passos</div>
+    <h2 class="title serif">Como começamos</h2>
+    <div style="margin-top:34px">
+      <div class="phase"><div class="pw">Etapa 1 · Imersão</div><h4>Aprofundamento no negócio</h4><p>Reunião para mapear todos os produtos, modelos de venda/locação e materiais da Multiportal (site, apresentações, feira EXPOSEC). Viramos especialistas na sua operação.</p></div>
+      <div class="phase"><div class="pw">Etapa 2 · Construção</div><h4>Criativos e land page</h4><p>Definição do plano de mídia, criação dos primeiros criativos estáticos e roteiro de vídeo, e otimização da land page de captação.</p></div>
+      <div class="phase"><div class="pw">Etapa 3 · Gravação</div><h4>Vídeos e avatares</h4><p>Agendamento da gravação dos vídeos institucionais e produção dos vídeos com avatar de IA para divulgação dos produtos.</p></div>
+      <div class="phase"><div class="pw">Etapa 4 · No ar</div><h4>Campanhas + ritmo semanal</h4><p>Subida das campanhas, início das reuniões semanais e da leitura de qualidade do lead junto ao comercial. A partir daqui, é testar, medir e otimizar.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- CLOSE -->
+<section class="close">
+  <div class="wrap">
+    <h2 class="serif">Pronto para virar a chave de 2026?</h2>
+    <p>Não vamos limitar criativo, nem te entregar lead pelo lead. Vamos ser assertivos na solução do seu negócio — porque, para a parceria durar, ela precisa <b style="color:#fff;font-weight:500">dar resultado de verdade</b>.</p>
+    <a class="cta" href="#">Vamos para a etapa de imersão</a>
+    <div class="sig">
+      <span class="name serif">Victor Hugo Silveira</span>
+      <span class="role">Pense · Grupo Pense Prime</span>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="brand">Grupo <span>Pense Prime</span></div>
+    <div class="fine">Pense Marketing Digital · Pense IA · Pense Consultoria &amp; Mentoria — Proposta de parceria para a Multiportal Projetos</div>
+  </div>
+</footer>
+
+</body>
+</html>
